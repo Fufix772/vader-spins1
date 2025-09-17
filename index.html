@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>VADER SPINS</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      background: black;
+      color: #00ffcc;
+      font-family: sans-serif;
+      text-align: center;
+      padding-top: 50px;
+    }
+    button {
+      background-color: red;
+      color: white;
+      font-size: 20px;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎰 VADER SPINS</h1>
+  <p>Играй за 50 Stars и получи подарок от Империи</p>
+  <button onclick="payStars()">Играть</button>
+  <div id="result"></div>
+
+  <script>
+    function payStars() {
+      Telegram.WebApp.ready();
+      Telegram.WebApp.expand();
+
+      Telegram.WebApp.payStars(50, function(success) {
+        const result = document.getElementById("result");
+        if (success) {
+          result.innerHTML = "🌀 Крутим рулетку...";
+          setTimeout(() => {
+            const roll = Math.random() * 100;
+            let reward = "";
+            if (roll <= 3) {
+              reward = "🌌 Эпический: " + (1000 + Math.floor(Math.random() * 4000)) + " Stars";
+            } else if (roll <= 18) {
+              reward = "💎 Редкий: " + (200 + Math.floor(Math.random() * 200)) + " Stars";
+            } else {
+              reward = "🪐 Обычный: " + (15 + Math.floor(Math.random() * 85)) + " Stars";
+            }
+            result.innerHTML = `🎁 ${reward}`;
+          }, 2000);
+        } else {
+          result.innerHTML = "❌ Оплата не прошла.";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
